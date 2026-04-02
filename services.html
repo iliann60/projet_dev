@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Services | D-HARDWARE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body { background-color: #020617; color: white; font-family: sans-serif; }
+        .service-card { background: #0f172a; border: 1px solid #1e293b; transition: 0.3s; }
+        .service-card:hover { border-color: #22d3ee; transform: translateY(-5px); }
+    </style>
+</head>
+<body class="p-6">
+
+<nav class="mb-20 flex justify-between items-center max-w-6xl mx-auto">
+    <a href="index.html" class="text-2xl font-bold">D-<span class="text-cyan-400">HARDWARE</span></a>
+    <div class="flex items-center space-x-6 text-[10px] font-black uppercase tracking-widest">
+        <a href="index.html" class="hover:text-cyan-400 transition-all">Accueil</a>
+        <a href="boutique.php" class="hover:text-cyan-400 transition-all">Boutique</a>
+        <a href="services.html" class="hover:text-cyan-400 transition-all">Services</a>
+        <a href="devis.html" class="hover:text-cyan-400 transition-all">Devis</a>
+        <a href="equipe.html" class="hover:text-cyan-400 transition-all">Équipe</a>
+        <a href="panier.html" class="hover:text-cyan-400 transition-all">Panier</a>
+        <a href="contact.php" class="ml-4 px-4 py-2 bg-cyan-500 text-slate-950 rounded-lg hover:bg-white transition-all">Contact</a>
+    </div>
+</nav>
+
+    <main class="max-w-6xl mx-auto">
+        <h1 class="text-5xl font-black mb-16 text-center">NOS <span class="text-cyan-400">EXPERTISES</span></h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="service-card p-10 rounded-3xl" data-aos="fade-up">
+                <div class="text-cyan-400 text-4xl mb-4">01</div>
+                <h2 class="text-2xl font-bold mb-4">Montage Custom</h2>
+                <p class="text-slate-400">Assemblage de PC sur mesure avec optimisation du cable management et tests de stabilité extrêmes.</p>
+            </div>
+
+            <div class="service-card p-10 rounded-3xl" data-aos="fade-up" data-aos-delay="100">
+                <div class="text-cyan-400 text-4xl mb-4">02</div>
+                <h2 class="text-2xl font-bold mb-4">Upgrade & Boost</h2>
+                <p class="text-slate-400">Analyse de votre ancienne configuration et remplacement des composants clés pour redonner vie à votre setup.</p>
+            </div>
+
+            <div class="service-card p-10 rounded-3xl" data-aos="fade-up" data-aos-delay="200">
+                <div class="text-cyan-400 text-4xl mb-4">03</div>
+                <h2 class="text-2xl font-bold mb-4">Réparation Lab</h2>
+                <p class="text-slate-400">Diagnostic complet, changement de pâte thermique et nettoyage ultrason pour vos composants hardware.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init();</script>
+</body>
+</html>

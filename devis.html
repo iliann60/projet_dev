@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Configurateur | D-HARDWARE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #020617; color: white; font-family: sans-serif; }
+        .config-card { background: rgba(15, 23, 42, 0.8); border: 1px solid #1e293b; border-radius: 24px; }
+        select { background: #0f172a; border: 1px solid #334155; color: white; padding: 10px; border-radius: 8px; width: 100%; appearance: none; }
+    </style>
+</head>
+<body class="p-6">
+
+<nav class="mb-20 flex justify-between items-center max-w-6xl mx-auto">
+    <a href="index.html" class="text-2xl font-bold">D-<span class="text-cyan-400">HARDWARE</span></a>
+    <div class="flex items-center space-x-6 text-[10px] font-black uppercase tracking-widest">
+        <a href="index.html" class="hover:text-cyan-400 transition-all">Accueil</a>
+        <a href="boutique.php" class="hover:text-cyan-400 transition-all">Boutique</a>
+        <a href="services.html" class="hover:text-cyan-400 transition-all">Services</a>
+        <a href="devis.html" class="hover:text-cyan-400 transition-all">Devis</a>
+        <a href="equipe.html" class="hover:text-cyan-400 transition-all">Équipe</a>
+        <a href="panier.html" class="hover:text-cyan-400 transition-all">Panier</a>
+        <a href="contact.php" class="ml-4 px-4 py-2 bg-cyan-500 text-slate-950 rounded-lg hover:bg-white transition-all">Contact</a>
+    </div>
+</nav>
+
+    <main class="max-w-3xl mx-auto">
+        <h1 class="text-4xl font-black mb-4 uppercase italic">Configurateur <span class="text-cyan-400">Sur Mesure</span></h1>
+        <p class="text-slate-500 mb-10">Estimez le prix de votre future machine de guerre en temps réel.</p>
+
+        <div class="config-card p-8 space-y-8">
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-3">Processeur (CPU)</label>
+                <select id="cpu" onchange="calculerTotal()">
+                    <option value="0">Choisir un processeur...</option>
+                    <option value="300">Intel Core i5-13600K (+300€)</option>
+                    <option value="450">AMD Ryzen 7 7800X3D (+450€)</option>
+                    <option value="650">Intel Core i9-14900K (+650€)</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-3">Carte Graphique (GPU)</label>
+                <select id="gpu" onchange="calculerTotal()">
+                    <option value="0">Choisir une carte...</option>
+                    <option value="400">RTX 4060 Ti (+400€)</option>
+                    <option value="850">RTX 4070 Ti Super (+850€)</option>
+                    <option value="1700">RTX 4090 OC Edition (+1700€)</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-3">Mémoire vive (RAM)</label>
+                <select id="ram" onchange="calculerTotal()">
+                    <option value="80">16GB DDR5 6000MHz (+80€)</option>
+                    <option value="150">32GB DDR5 6400MHz (+150€)</option>
+                    <option value="280">64GB DDR5 RGB (+280€)</option>
+                </select>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 flex justify-between items-end">
+                <div>
+                    <p class="text-slate-500 text-[10px] font-black uppercase tracking-[0.2em]">Estimation totale</p>
+                    <p id="total-estimation" class="text-5xl font-black text-cyan-400">0 €</p>
+                </div>
+                <button onclick="validerDevis()" class="bg-cyan-500 text-slate-950 px-8 py-4 rounded-xl font-black uppercase text-xs hover:bg-white transition-all">
+                    Finaliser le projet
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function calculerTotal() {
+            let cpu= parseInt(document.getElementById('cpu').value);
+            let gpu= parseInt(document.getElementById('gpu').value);
+            let ram= parseInt(document.getElementById('ram').value);
+            
+            // On ajoute une base de 400€ pour le boîtier, l'alim et la carte mère
+            let total= 400 + cpu + gpu + ram;
+            
+            document.getElementById('total-estimation').innerText= total + " €";
+        }
+
+        function validerDevis() {
+            let total= document.getElementById('total-estimation').innerText;
+            alert("Votre estimation de " + total + " a été sauvegardée. Vous allez être redirigé vers le formulaire de contact.");
+            window.location.href= "contact.php";
+        }
+
+        // Initialisation au chargement
+        window.onload= calculerTotal;
+    </script>
+</body>
+</html>

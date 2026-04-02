@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Panier | D-HARDWARE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { background-color: #020617; color: white; font-family: sans-serif; }
+        .glass-card { background: rgba(15, 23, 42, 0.8); border: 1px solid #1e293b; border-radius: 24px; }
+    </style>
+</head>
+<body class="p-6">
+
+<nav class="mb-20 flex justify-between items-center max-w-6xl mx-auto">
+    <a href="index.html" class="text-2xl font-bold">D-<span class="text-cyan-400">HARDWARE</span></a>
+    <div class="flex items-center space-x-6 text-[10px] font-black uppercase tracking-widest">
+        <a href="index.html" class="hover:text-cyan-400 transition-all">Accueil</a>
+        <a href="boutique.php" class="hover:text-cyan-400 transition-all">Boutique</a>
+        <a href="services.html" class="hover:text-cyan-400 transition-all">Services</a>
+        <a href="devis.html" class="hover:text-cyan-400 transition-all">Devis</a>
+        <a href="equipe.html" class="hover:text-cyan-400 transition-all">Équipe</a>
+        <a href="panier.html" class="hover:text-cyan-400 transition-all">Panier</a>
+        <a href="contact.php" class="ml-4 px-4 py-2 bg-cyan-500 text-slate-950 rounded-lg hover:bg-white transition-all">Contact</a>
+    </div>
+</nav>
+
+    <main class="max-w-4xl mx-auto">
+        <h1 class="text-4xl font-black mb-10">VOTRE <span class="text-cyan-400">SÉLECTION</span></h1>
+
+        <div class="glass-card p-8">
+            <div id="liste-panier" class="space-y-6">
+                </div>
+
+            <div class="mt-10 pt-6 border-t border-slate-800 flex justify-between items-center">
+                <div>
+                    <p class="text-slate-500 uppercase text-[10px] font-bold tracking-widest">Total Estimé</p>
+                    <p id="total-prix" class="text-4xl font-black text-cyan-400">0.00 €</p>
+                </div>
+                <button onclick="viderPanier()" class="text-xs text-slate-500 hover:text-red-400 uppercase font-bold">Vider le panier</button>
+            </div>
+        </div>
+
+        <div class="mt-8">
+            <a href="contact.php" class="block w-full py-5 bg-white text-slate-950 text-center font-black rounded-2xl hover:bg-cyan-400 transition-all uppercase tracking-widest">
+                Valider ma configuration
+            </a>
+        </div>
+    </main>
+
+    <script>
+        function chargerPanier() {
+            const liste= document.getElementById('liste-panier');
+            const totalAffichage= document.getElementById('total-prix');
+            let panier= JSON.parse(localStorage.getItem('panier')) || [];
+            let total= 0;
+
+            if (panier.length === 0) {
+                liste.innerHTML= '<p class="text-slate-500 py-10 text-center uppercase font-bold tracking-widest">Le panier est vide</p>';
+                totalAffichage.innerText= "0.00 €";
+                return;
+            }
+
+            liste.innerHTML= "";
+            panier.forEach((item, index) => {
+                total+= item.prix;
+                liste.innerHTML+= `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-lg">${item.nom}</p>
+                            <p class="text-cyan-400 font-black">${item.prix} €</p>
+                        </div>
+                        <button onclick="supprimerItem(${index})" class="text-slate-700 hover:text-white transition-all text-2xl">
+                            <i class="ph ph-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+
+            totalAffichage.innerText= total.toFixed(2) + " €";
+        }
+
+        function supprimerItem(index) {
+            let panier= JSON.parse(localStorage.getItem('panier')) || [];
+            panier.splice(index, 1);
+            localStorage.setItem('panier', JSON.stringify(panier));
+            chargerPanier();
+        }
+
+        function viderPanier() {
+            localStorage.removeItem('panier');
+            chargerPanier();
+        }
+
+        // On charge le panier au démarrage
+        window.onload= chargerPanier;
+    </script>
+</body>
+</html>
